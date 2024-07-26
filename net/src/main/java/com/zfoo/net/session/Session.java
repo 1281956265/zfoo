@@ -41,6 +41,8 @@ public class Session implements Closeable {
      */
     private long uid = 0;
 
+    private UserInfo userInfo = new UserInfo();
+
     /**
      * Extra attributes attached to the session, representing consumer-side properties.
      */
@@ -109,5 +111,21 @@ public class Session implements Closeable {
 
     public void setConsumerRegister(Register consumerRegister) {
         this.consumerRegister = consumerRegister;
+    }
+
+    public UserInfo getUserInfo() {
+        return userInfo;
+    }
+
+    public static class UserInfo {
+        private long roleId;
+
+        public long getRoleId() {
+            return roleId;
+        }
+
+        public void setRoleId(long roleId) {
+            this.roleId = roleId;
+        }
     }
 }
